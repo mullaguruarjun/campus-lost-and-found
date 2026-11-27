@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My dashboard · Campus Lost &amp; Found</title>
+    <meta name="description" content="Manage your reports, claims and alerts." />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e6e8c'/><text x='16' y='22' font-size='14' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>LF</text></svg>" />
+    <script type="module" src="/js/dashboard.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#tabs">Skip to the tabs</a>
+    <div data-header></div>
+
+    <main class="section-tight">
+      <div class="container">
+        <div class="row-between" style="align-items: flex-start; margin-bottom: 24px">
+          <div>
+            <p class="eyebrow" id="greeting">Your dashboard</p>
+            <h1 style="margin-bottom: 4px">My reports and claims</h1>
+            <p class="muted" id="dashSubtitle" style="margin: 0">
+              Everything you have reported, claimed and been alerted about.
+            </p>
+          </div>
+          <div class="row">
+            <a class="btn btn-primary" href="/report.html?type=lost">Report a lost item</a>
+            <a class="btn btn-outline" href="/report.html?type=found">Report a found item</a>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="statGrid">
+          <div class="stat-card">
+            <div class="stat-label">Open reports</div>
+            <div class="stat-value" id="statOpen">—</div>
+            <div class="stat-foot">visible to the campus</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Claims received</div>
+            <div class="stat-value" id="statIncoming">—</div>
+            <div class="stat-foot">waiting for your decision</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Items returned</div>
+            <div class="stat-value" id="statRecovered">—</div>
+            <div class="stat-foot">closed successfully</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Unread alerts</div>
+            <div class="stat-value" id="statAlerts">—</div>
+            <div class="stat-foot">matches and decisions</div>
+          </div>
+        </div>
+
+        <div class="tabs" id="tabs" role="tablist" aria-label="Dashboard sections">
+          <button class="tab" id="tab-reports" role="tab" aria-selected="true"
+                  aria-controls="panel-reports" data-tab="reports">
+            My reports <span class="count" id="countReports">0</span>
+          </button>
+          <button class="tab" id="tab-my-claims" role="tab" aria-selected="false"
+                  aria-controls="panel-my-claims" data-tab="my-claims">
+            Claims I sent <span class="count" id="countMyClaims">0</span>
+          </button>
+          <button class="tab" id="tab-claims" role="tab" aria-selected="false"
+                  aria-controls="panel-claims" data-tab="claims">
+            Claims received <span class="count" id="countClaims">0</span>
+          </button>
+          <button class="tab" id="tab-alerts" role="tab" aria-selected="false"
+                  aria-controls="panel-alerts" data-tab="alerts">
+            Alerts <span class="count" id="countAlerts">0</span>
+          </button>
+        </div>
+
+        <section id="panel-reports" role="tabpanel" aria-labelledby="tab-reports">
+          <div id="reportsPanel"></div>
+        </section>
+        <section id="panel-my-claims" role="tabpanel" aria-labelledby="tab-my-claims" hidden>
+          <div id="myClaimsPanel"></div>
+        </section>
+        <section id="panel-claims" role="tabpanel" aria-labelledby="tab-claims" hidden>
+          <div id="claimsPanel"></div>
+        </section>
+        <section id="panel-alerts" role="tabpanel" aria-labelledby="tab-alerts" hidden>
+          <div id="alertsPanel"></div>
+        </section>
+      </div>
+    </main>
+
+    <div data-footer></div>
+  </body>
+</html>

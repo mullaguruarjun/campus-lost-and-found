@@ -1,0 +1,129 @@
+CAMPUS LOST & FOUND PORTAL — START HERE
+=======================================
+
+A complete Express + MongoDB project. No build step, no framework.
+Everything you need to get from this folder to a running app is below.
+
+------------------------------------------------------------------
+STEP 1 — Install Node.js
+------------------------------------------------------------------
+Install the current Node.js LTS from https://nodejs.org
+Check it worked:
+
+    node -v        (should print v18 or newer)
+    npm -v
+
+------------------------------------------------------------------
+STEP 2 — Install the project
+------------------------------------------------------------------
+Open a terminal in this folder and run:
+
+    npm install
+
+This installs 11 packages (express, mongoose, jwt, bcrypt, multer …).
+It takes a minute the first time.
+
+------------------------------------------------------------------
+STEP 3 — Create your .env file
+------------------------------------------------------------------
+Copy the template:
+
+    cp .env.example .env          (macOS / Linux)
+    copy .env.example .env        (Windows)
+
+Open .env and fill in:
+
+    PORT=5000
+    MONGO_URI=mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/campus_lost_found
+    JWT_SECRET=<paste a long random string here>
+
+Generate the secret with:
+
+    node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+
+MongoDB Atlas quick path:
+  1. Create a free cluster at https://cloud.mongodb.com
+  2. Database Access -> Add New Database User (remember the password)
+  3. Network Access -> Add IP Address -> "Add Current IP Address"
+  4. Clusters -> Connect -> "Drivers" -> copy the connection string
+  5. Replace <password> in the string and add /campus_lost_found before the "?"
+
+No internet? Local MongoDB works too:
+    MONGO_URI=mongodb://127.0.0.1:27017/campus_lost_found
+
+------------------------------------------------------------------
+STEP 4 — Load demo data
+------------------------------------------------------------------
+    npm run seed
+
+This creates 12 listings, 5 accounts, 1 claim and 3 notifications.
+Run it again later with:
+
+    npm run seed:reset      (wipe and rebuild)
+
+------------------------------------------------------------------
+STEP 5 — Start the app
+------------------------------------------------------------------
+    npm run dev
+
+Open http://localhost:5000
+
+Demo accounts
+  admin   admin@saiuniversity.edu.in          Admin@1234
+  student arjun.mullaguru@saiuniversity.edu.in Student@123
+  student priya.raman@saiuniversity.edu.in    Student@123
+
+------------------------------------------------------------------
+STEP 6 — Check it is healthy
+------------------------------------------------------------------
+    npm run test:smoke
+
+14 assertions, no database required. All should print PASS.
+
+In the browser: http://localhost:5000/api/health
+You want "status": "ok" and "db": "connected".
+
+------------------------------------------------------------------
+A FIVE-MINUTE DEMO SCRIPT
+------------------------------------------------------------------
+1. Open http://localhost:5000 — point out search, filters, listing cards.
+2. Sign in as the student. Click "I lost something". Type a title such as
+   "Dell charger" — the right-hand panel finds the matching found report live.
+3. Publish the report. The confirmation gives a reference code, and a match
+   alert appears in the dashboard.
+4. Open the found listing and send a claim with a private proof detail.
+5. Sign out, sign in as the reporter of that found item. Dashboard ->
+   "Claims received" -> Approve with a note. The claimant is notified.
+6. Mark the item returned. The listing leaves the public results.
+7. Sign in as the admin. The console shows live aggregation stats and the
+   moderation queue — hide a listing with a reason and show the notification.
+
+------------------------------------------------------------------
+WHERE THINGS LIVE
+------------------------------------------------------------------
+src/            server: models, controllers, routes, middleware
+public/         browser: 8 HTML pages, one CSS file, ES modules in public/js
+docs/           API.md, TESTING.md, DEPLOYMENT.md
+postman/        import both JSON files into Postman
+scripts/        smoke-test.js
+
+------------------------------------------------------------------
+COMMON PROBLEMS
+------------------------------------------------------------------
+"MONGO_URI is not set"
+    You did not create .env, or you are running from the wrong folder.
+
+"Could not connect to MongoDB"
+    Atlas IP allow-list, wrong password, or the cluster is paused.
+    The app still starts; /api/health will say "db": "disconnected" and
+    database routes answer 503 with a readable message.
+
+Port 5000 already in use
+    Change PORT in .env (macOS AirPlay uses 5000 — try 5050).
+
+Photos do not show after upload
+    public/uploads must exist and be writable. It is in the repository
+    with a .gitkeep file.
+
+Everything says "database is not connected"
+    Start MongoDB, or fix MONGO_URI, then reload the page.

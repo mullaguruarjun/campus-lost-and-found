@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus Lost &amp; Found Portal · Sai University</title>
+    <meta
+      name="description"
+      content="Report lost property, search found items and recover your belongings across the Sai University campus."
+    />
+    <meta name="theme-color" content="#f6f5f0" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e6e8c'/><text x='16' y='22' font-size='14' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>LF</text></svg>" />
+    <script type="module" src="/js/home.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#results">Skip to listings</a>
+    <div data-header></div>
+
+    <main>
+      <!-- ------------------------------------------------------------ hero -->
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Sai University · Campus register</p>
+          <h1>Lost something? <em>Find it here.</em></h1>
+          <p class="lede">
+            One searchable register for everything lost and found on campus — no more notice
+            boards or forwarded WhatsApp messages. Report it, match it, verify it, get it back.
+          </p>
+          <div class="row">
+            <a class="btn btn-primary" href="/report.html?type=lost">I lost something</a>
+            <a class="btn btn-outline" href="/report.html?type=found">I found something</a>
+            <a class="btn btn-ghost" href="/#how-it-works">How it works →</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Portal activity">
+            <div class="hero-stat">
+              <strong id="statActive">—</strong>
+              <span>Open listings</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="statReturned">—</strong>
+              <span>Items returned</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="statFound">—</strong>
+              <span>Found reports</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------- search + results -->
+      <section class="section-tight" id="results">
+        <div class="container">
+          <form class="search-panel" id="searchForm" role="search" novalidate>
+            <div class="search-row">
+              <div class="search-input-wrap">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <label class="sr-only" for="q">Search listings</label>
+                <input
+                  class="input"
+                  id="q"
+                  name="q"
+                  type="search"
+                  placeholder="Search a wallet, charger, ID card, backpack…"
+                  autocomplete="off"
+                />
+                <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">✕</button>
+              </div>
+              <button class="btn btn-primary" type="submit" id="searchSubmit">Search</button>
+            </div>
+
+            <div class="filters">
+              <div class="field">
+                <label for="typeFilter">Type</label>
+                <select class="select" id="typeFilter" name="type">
+                  <option value="">Lost &amp; found</option>
+                  <option value="lost">Lost items</option>
+                  <option value="found">Found items</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="categoryFilter">Category</label>
+                <select class="select" id="categoryFilter" name="category"></select>
+              </div>
+              <div class="field">
+                <label for="locationFilter">Campus location</label>
+                <select class="select" id="locationFilter" name="location"></select>
+              </div>
+              <div class="field">
+                <label for="sortFilter">Sort by</label>
+                <select class="select" id="sortFilter" name="sort">
+                  <option value="newest">Newest reports</option>
+                  <option value="oldest">Oldest reports</option>
+                  <option value="date-desc">Event date (newest)</option>
+                  <option value="date-asc">Event date (oldest)</option>
+                  <option value="title">Title A–Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-actions">
+              <div class="chips" id="quickChips" role="group" aria-label="Quick category filters"></div>
+              <div class="row">
+                <button class="btn btn-ghost btn-sm" type="button" id="resetFilters">Reset filters</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="section-head" style="margin-top: 32px">
+            <div>
+              <h2 id="resultsTitle" style="margin-bottom: 4px">Recently reported</h2>
+              <p class="muted text-small" id="resultsCount" aria-live="polite" style="margin: 0">
+                Loading listings…
+              </p>
+            </div>
+            <div class="row">
+              <a class="btn btn-outline btn-sm" href="/report.html?type=found">Report a found item</a>
+            </div>
+          </div>
+
+          <div id="activeFilters" class="row" style="margin-bottom: 16px"></div>
+
+          <div class="item-grid" id="resultsGrid" aria-live="polite" aria-busy="true"></div>
+          <nav class="pagination" id="pagination" aria-label="Result pages"></nav>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------- how it works -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Four steps</p>
+              <h2>How the portal works</h2>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <h3>Report</h3>
+              <p>
+                Describe the item, pick a campus zone and add a photo. Keep the identifying
+                detail private — it is what proves the item is yours.
+              </p>
+            </div>
+            <div class="step">
+              <h3>Match</h3>
+              <p>
+                Every new report is compared with the opposite side. You get an alert when a
+                lost report resembles a found one.
+              </p>
+            </div>
+            <div class="step">
+              <h3>Verify</h3>
+              <p>
+                Send a claim with a private proof detail. The reporter approves or declines it —
+                nothing is handed over before that.
+              </p>
+            </div>
+            <div class="step">
+              <h3>Return</h3>
+              <p>
+                Meet at a public campus spot, or collect from the security desk. The listing is
+                then marked returned.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------------- safety -->
+      <section class="section-tight" id="safety">
+        <div class="container">
+          <div class="safety">
+            <div>
+              <p class="eyebrow" style="color: #7fd6b0">Safety first</p>
+              <h2>Hand it over safely</h2>
+              <p>
+                Most recoveries go smoothly. These rules keep it that way — read them once before
+                you meet anyone.
+              </p>
+            </div>
+            <ul>
+              <li>Meet in a public place on campus — library lobby, canteen or the security desk.</li>
+              <li>Never publish a phone number, room number or student ID in a public description.</li>
+              <li>Never pay a “return fee”. A genuine finder asks for nothing.</li>
+              <li>Ask the finder to describe or show the item before you share proof.</li>
+              <li>Report suspicious listings to the security desk or a moderator in the portal.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+  </body>
+</html>

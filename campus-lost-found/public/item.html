@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Item details · Campus Lost &amp; Found</title>
+    <meta name="description" content="View a lost or found listing and send a protected claim." />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e6e8c'/><text x='16' y='22' font-size='14' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>LF</text></svg>" />
+    <script type="module" src="/js/item.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#itemRoot">Skip to the listing</a>
+    <div data-header></div>
+
+    <main class="section-tight">
+      <div class="container">
+        <nav aria-label="Breadcrumb" class="text-small muted" style="margin-bottom: 18px">
+          <a href="/">Browse</a> <span aria-hidden="true">/</span>
+          <span id="crumb">Listing</span>
+        </nav>
+
+        <div id="itemRoot" aria-live="polite" aria-busy="true">
+          <div class="detail-grid">
+            <div>
+              <div class="skeleton" style="aspect-ratio: 16/10; border-radius: 16px; margin-bottom: 24px"></div>
+              <div class="skeleton" style="height: 30px; width: 60%; margin-bottom: 14px"></div>
+              <div class="skeleton" style="height: 14px; width: 100%; margin-bottom: 8px"></div>
+              <div class="skeleton" style="height: 14px; width: 92%; margin-bottom: 8px"></div>
+              <div class="skeleton" style="height: 14px; width: 78%"></div>
+            </div>
+            <div class="card">
+              <div class="skeleton" style="height: 16px; width: 50%; margin-bottom: 12px"></div>
+              <div class="skeleton" style="height: 40px; width: 100%; margin-bottom: 10px"></div>
+              <div class="skeleton" style="height: 40px; width: 100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div data-footer></div>
+  </body>
+</html>

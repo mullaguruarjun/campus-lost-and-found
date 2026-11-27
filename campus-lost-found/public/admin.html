@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moderation console · Campus Lost &amp; Found</title>
+    <meta name="description" content="Moderate reports, review claims and manage accounts." />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e6e8c'/><text x='16' y='22' font-size='14' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>LF</text></svg>" />
+    <script type="module" src="/js/admin.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#adminTabs">Skip to the tables</a>
+    <div data-header></div>
+
+    <main class="section-tight">
+      <div class="container">
+        <div class="row-between" style="align-items: flex-start; margin-bottom: 24px">
+          <div>
+            <p class="eyebrow">Moderator access</p>
+            <h1 style="margin-bottom: 4px">Moderation console</h1>
+            <p class="muted" style="margin: 0">
+              Live aggregation from MongoDB — every number here is a query, not a cached count.
+            </p>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button" id="refreshBtn">Refresh data</button>
+        </div>
+
+        <div class="stat-grid" id="statGrid">
+          <div class="stat-card">
+            <div class="stat-label">Total listings</div>
+            <div class="stat-value" id="statItems">—</div>
+            <div class="stat-foot" id="statItemsFoot">all statuses</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Registered accounts</div>
+            <div class="stat-value" id="statUsers">—</div>
+            <div class="stat-foot">students and staff</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Claims filed</div>
+            <div class="stat-value" id="statClaims">—</div>
+            <div class="stat-foot" id="statClaimsFoot">across all listings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Recovery rate</div>
+            <div class="stat-value" id="statRate">—</div>
+            <div class="stat-foot" id="statRateFoot">items marked returned</div>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-bottom: 32px">
+          <div class="card">
+            <h3>Listings by category</h3>
+            <div class="bars" id="categoryBars">
+              <div class="progress-line"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Where items are lost</h3>
+            <div class="bars" id="locationBars">
+              <div class="progress-line"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Lifecycle breakdown</h3>
+            <div class="bars" id="statusBars">
+              <div class="progress-line"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs" id="adminTabs" role="tablist" aria-label="Moderation sections">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="panel-items" data-tab="items">
+            Reports <span class="count" id="countItems">0</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-claims" data-tab="claims">
+            Claims <span class="count" id="countClaimsTab">0</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-users" data-tab="users">
+            Accounts <span class="count" id="countUsersTab">0</span>
+          </button>
+        </div>
+
+        <section id="panel-items" role="tabpanel">
+          <div class="row-between" style="margin-bottom: 16px">
+            <div class="row">
+              <label class="sr-only" for="adminStatus">Filter by status</label>
+              <select class="select" id="adminStatus" style="width: auto">
+                <option value="all">All statuses</option>
+                <option value="active">Active</option>
+                <option value="claimed">Claim pending</option>
+                <option value="recovered">Returned</option>
+                <option value="pending">In review</option>
+                <option value="rejected">Hidden</option>
+                <option value="expired">Expired</option>
+              </select>
+              <label class="sr-only" for="adminSearch">Search reports</label>
+              <input class="input" id="adminSearch" type="search" placeholder="Search title or description…"
+                     style="width: 260px" />
+            </div>
+            <span class="hint" id="adminItemsCount"></span>
+          </div>
+          <div id="itemsTable"><div class="progress-line"></div></div>
+        </section>
+
+        <section id="panel-claims" role="tabpanel" hidden>
+          <div id="claimsTable"><div class="progress-line"></div></div>
+        </section>
+
+        <section id="panel-users" role="tabpanel" hidden>
+          <div id="usersTable"><div class="progress-line"></div></div>
+        </section>
+      </div>
+    </main>
+
+    <div data-footer></div>
+  </body>
+</html>

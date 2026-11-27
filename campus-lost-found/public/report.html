@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Report an item · Campus Lost &amp; Found</title>
+    <meta name="description" content="Report a lost or found item on the Sai University campus." />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e6e8c'/><text x='16' y='22' font-size='14' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>LF</text></svg>" />
+    <script type="module" src="/js/report.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#reportForm">Skip to the form</a>
+    <div data-header></div>
+
+    <main class="section-tight">
+      <div class="container">
+        <p class="eyebrow" id="pageEyebrow">New report</p>
+        <div class="row-between" style="align-items: flex-start">
+          <div>
+            <h1 id="pageTitle" style="margin-bottom: 6px">Report a lost item</h1>
+            <p class="muted" id="pageSubtitle" style="max-width: 62ch">
+              The more specific the title, the better the automatic matching. Keep the one detail
+              that proves ownership out of the public description.
+            </p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="/">← Back to browsing</a>
+        </div>
+
+        <div class="detail-grid" style="margin-top: 24px">
+          <!-- ------------------------------------------------------- form -->
+          <form class="panel" id="reportForm" novalidate enctype="multipart/form-data">
+            <div class="field">
+              <span class="label" id="typeLabel">What happened? <span class="req" aria-hidden="true">*</span></span>
+              <div class="segmented" role="group" aria-labelledby="typeLabel" id="typeToggle">
+                <button type="button" data-value="lost" aria-pressed="true">I lost it</button>
+                <button type="button" data-value="found" aria-pressed="false">I found it</button>
+              </div>
+              <input type="hidden" name="type" id="type" value="lost" />
+              <span class="error-text" data-error-for="type"></span>
+            </div>
+
+            <div class="field">
+              <label for="title">Item title <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="title" name="title" type="text" maxlength="90"
+                     placeholder="Black Dell laptop charger" autocomplete="off" required />
+              <div class="row-between">
+                <span class="hint">3–90 characters. Brand, colour and item type work best.</span>
+                <span class="counter" id="titleCounter">0/90</span>
+              </div>
+              <span class="error-text" data-error-for="title"></span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="category">Category <span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="category" name="category" required>
+                  <option value="">Choose a category</option>
+                </select>
+                <span class="error-text" data-error-for="category"></span>
+              </div>
+              <div class="field">
+                <label for="location">Campus location <span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="location" name="location" required>
+                  <option value="">Choose a location</option>
+                </select>
+                <span class="error-text" data-error-for="location"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="eventDate" id="dateLabel">Date it was lost <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="eventDate" name="eventDate" type="date" required />
+              <span class="error-text" data-error-for="eventDate"></span>
+            </div>
+
+            <div class="field">
+              <label for="description">Public description <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="textarea" id="description" name="description" maxlength="1000"
+                        placeholder="Where exactly did you last see it, what does it look like, and anything a finder could use to spot it. Do not include phone numbers, room numbers or ID numbers."
+                        required></textarea>
+              <div class="row-between">
+                <span class="hint">20–1000 characters. Visible to everyone signed in.</span>
+                <span class="counter" id="descCounter">0/1000</span>
+              </div>
+              <span class="error-text" data-error-for="description"></span>
+            </div>
+
+            <div class="field">
+              <label for="privateDetails">Private proof detail <span class="hint">(optional, never public)</span></label>
+              <textarea class="textarea" id="privateDetails" name="privateDetails" maxlength="500"
+                        style="min-height: 82px"
+                        placeholder="A scratch, an engraving, a sticker, what is inside — something only the owner knows."></textarea>
+              <span class="hint">Used to verify a claim. It is stored server-side and never returned by public endpoints.</span>
+              <span class="error-text" data-error-for="privateDetails"></span>
+            </div>
+
+            <div class="field">
+              <label for="image">Photo <span class="hint">(optional, JPEG/PNG/WebP, max 2 MB)</span></label>
+              <input class="input" id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+              <span class="error-text" data-error-for="image"></span>
+              <div id="imagePreview" hidden style="margin-top: 12px">
+                <div class="row-between" style="align-items: flex-start">
+                  <img id="previewImg" alt="Preview of the selected photo"
+                       style="max-height: 180px; border-radius: 12px; border: 1px solid var(--line)" />
+                  <button class="btn btn-ghost btn-sm" type="button" id="removeImage">Remove photo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contactPreference">Preferred contact</label>
+              <select class="select" id="contactPreference" name="contactPreference">
+                <option value="in-app">In-app claim requests (recommended)</option>
+                <option value="email">Campus email notification</option>
+              </select>
+              <span class="hint">Your phone number is never published.</span>
+            </div>
+
+            <div class="check" style="margin-bottom: 8px">
+              <input type="checkbox" id="accuracyConfirmed" name="accuracyConfirmed" required />
+              <label for="accuracyConfirmed" style="font-weight: 500; font-size: 0.88rem">
+                I confirm this report is accurate, that the item is mine to report, and that it
+                contains no private contact details.
+              </label>
+            </div>
+            <span class="error-text" data-error-for="accuracyConfirmed"></span>
+
+            <div id="formError" class="error-text" role="alert" style="margin: 8px 0"></div>
+
+            <div class="row" style="margin-top: 16px">
+              <button class="btn btn-primary" type="submit" id="submitBtn">Publish report</button>
+              <a class="btn btn-ghost" href="/" id="cancelLink">Cancel</a>
+            </div>
+          </form>
+
+          <!-- ------------------------------------------------------ aside -->
+          <aside class="stack">
+            <div class="card">
+              <div class="row-between" style="margin-bottom: 8px">
+                <h3 style="margin: 0">Possible matches</h3>
+                <span class="badge badge-soft" id="matchCount">—</span>
+              </div>
+              <p class="hint" style="margin-bottom: 12px">
+                Live check against existing reports of the opposite type.
+              </p>
+              <div id="matchPanel">
+                <p class="muted text-small" style="margin: 0">
+                  Start typing a title and we will look for a report that already matches.
+                </p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Writing a good report</h3>
+              <ul class="text-small" style="color: var(--ink-2); padding-left: 18px; margin: 0">
+                <li>Name the item type, brand and colour in the title.</li>
+                <li>Say exactly where you last had it.</li>
+                <li>Keep one identifying detail private.</li>
+                <li>Never write your phone number or room number.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <div data-footer></div>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create account · Campus Lost &amp; Found</title>
+    <meta name="description" content="Create your campus lost and found account to report items and send claims." />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230e6e8c'/><text x='16' y='22' font-size='14' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>LF</text></svg>" />
+    <script type="module" src="/js/auth-page.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#authForm">Skip to the form</a>
+    <div data-header></div>
+
+    <main class="auth-wrap">
+      <aside class="auth-aside">
+        <p class="eyebrow" style="color: #7fd6b0">Join the register</p>
+        <h2>One account. Every lost and found report.</h2>
+        <p>
+          Your details stay on the server. Other students only ever see your first name on a
+          listing — never your phone number, room or student ID.
+        </p>
+        <ul>
+          <li>Free, and only for campus members</li>
+          <li>Publish a report in under a minute</li>
+          <li>Get notified when a match appears</li>
+          <li>Edit or close your own reports at any time</li>
+        </ul>
+      </aside>
+
+      <section class="auth-main">
+        <div class="auth-card">
+          <h1>Create your account</h1>
+          <p class="muted" style="margin-bottom: 24px">It takes about a minute.</p>
+
+          <form id="registerForm" novalidate>
+            <div class="field">
+              <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="name" name="name" type="text" autocomplete="name"
+                     placeholder="Arjun Mullaguru" required />
+              <span class="error-text" data-error-for="name"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Campus email <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="email" name="email" type="email" autocomplete="email"
+                     placeholder="you@saiuniversity.edu.in" required />
+              <span class="error-text" data-error-for="email"></span>
+            </div>
+
+            <div class="field">
+              <label for="studentId">Roll number <span class="hint">(optional)</span></label>
+              <input class="input" id="studentId" name="studentId" type="text"
+                     placeholder="SCDS2023001" />
+              <span class="error-text" data-error-for="studentId"></span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+                <div class="pw-wrap">
+                  <input class="input" id="password" name="password" type="password"
+                         autocomplete="new-password" placeholder="8+ characters" required />
+                  <button class="pw-toggle" type="button" data-toggle-pw="password">Show</button>
+                </div>
+                <span class="error-text" data-error-for="password"></span>
+              </div>
+
+              <div class="field">
+                <label for="confirmPassword">Confirm password <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="confirmPassword" name="confirmPassword" type="password"
+                       autocomplete="new-password" placeholder="Repeat it" required />
+                <span class="error-text" data-error-for="confirmPassword"></span>
+              </div>
+            </div>
+
+            <div class="check" style="margin-bottom: 16px">
+              <input type="checkbox" id="terms" name="terms" required />
+              <label for="terms" style="font-weight: 500; font-size: 0.86rem; color: var(--ink-2)">
+                I will not publish private details (phone numbers, room numbers, ID numbers) in a
+                public description.
+              </label>
+            </div>
+            <span class="error-text" data-error-for="terms"></span>
+
+            <div id="formError" class="error-text" role="alert" style="margin-bottom: 8px"></div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Create account</button>
+          </form>
+
+          <p class="auth-foot">
+            Already registered? <a href="/login.html">Sign in instead</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <div data-footer></div>
+  </body>
+</html>
